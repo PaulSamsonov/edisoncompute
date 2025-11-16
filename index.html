@@ -1,0 +1,827 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edison Compute | AI Software Development</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --dark-bg: #0a1929;
+            --darker-bg: #051220;
+            --accent-teal: #2dd4bf;
+            --accent-cyan: #06b6d4;
+            --text-primary: #f1f5f9;
+            --text-secondary: #94a3b8;
+            --card-bg: rgba(15, 23, 42, 0.6);
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', sans-serif;
+            background: var(--dark-bg);
+            color: var(--text-primary);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        /* Hero Section */
+        .hero {
+            position: relative;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .hero-image {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: 0;
+        }
+
+        .hero-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to bottom, rgba(5, 18, 32, 0.3) 0%, rgba(10, 25, 41, 0.95) 100%);
+            z-index: 1;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            max-width: 900px;
+            padding: 2rem;
+            animation: fadeInUp 1s ease;
+        }
+
+        .hero h1 {
+            font-size: 1rem;
+            font-weight: 400;
+            letter-spacing: 0.3em;
+            text-transform: uppercase;
+            color: var(--accent-teal);
+            margin-bottom: 1.5rem;
+            opacity: 0.9;
+        }
+
+        .hero h2 {
+            font-size: 3.5rem;
+            font-weight: 300;
+            line-height: 1.2;
+            margin-bottom: 2rem;
+            letter-spacing: -0.02em;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            color: var(--text-secondary);
+            font-weight: 300;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 3rem;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 2;
+            animation: bounce 2s infinite;
+        }
+
+        .scroll-indicator::before {
+            content: '↓';
+            font-size: 2rem;
+            color: var(--accent-teal);
+            opacity: 0.6;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% {
+                transform: translateX(-50%) translateY(0);
+            }
+            40% {
+                transform: translateX(-50%) translateY(-10px);
+            }
+            60% {
+                transform: translateX(-50%) translateY(-5px);
+            }
+        }
+
+        /* Section Styles */
+        section {
+            padding: 8rem 2rem;
+            position: relative;
+        }
+
+        section.alt-bg {
+            background: var(--darker-bg);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 5rem;
+            opacity: 0;
+            animation: fadeInUp 0.8s ease forwards;
+        }
+
+        .section-label {
+            font-size: 0.9rem;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: var(--accent-teal);
+            margin-bottom: 1rem;
+            font-weight: 500;
+        }
+
+        .section-header h2 {
+            font-size: 2.8rem;
+            font-weight: 300;
+            margin-bottom: 1.5rem;
+            letter-spacing: -0.02em;
+        }
+
+        .section-header p {
+            font-size: 1.2rem;
+            color: var(--text-secondary);
+            max-width: 700px;
+            margin: 0 auto;
+            font-weight: 300;
+        }
+
+        /* Intro Section */
+        .intro-content {
+            max-width: 900px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .intro-content p {
+            font-size: 1.3rem;
+            line-height: 1.8;
+            color: var(--text-secondary);
+            margin-bottom: 2rem;
+            font-weight: 300;
+        }
+
+        .intro-content p.highlight {
+            font-size: 1.5rem;
+            color: var(--text-primary);
+            font-weight: 400;
+            border-left: 3px solid var(--accent-teal);
+            padding-left: 2rem;
+            text-align: left;
+            margin: 3rem auto;
+        }
+
+        /* Services Grid */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 4rem;
+        }
+
+        .service-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(45, 212, 191, 0.1);
+            border-radius: 12px;
+            padding: 3rem 2rem;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: linear-gradient(90deg, var(--accent-teal), var(--accent-cyan));
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.4s ease;
+        }
+
+        .service-card:hover {
+            border-color: rgba(45, 212, 191, 0.3);
+            transform: translateY(-5px);
+        }
+
+        .service-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .service-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            font-weight: 400;
+            color: var(--text-primary);
+        }
+
+        .service-card p {
+            color: var(--text-secondary);
+            line-height: 1.7;
+            font-weight: 300;
+        }
+
+        /* Approach Section */
+        .approach-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+            margin-top: 4rem;
+        }
+
+        .approach-item {
+            text-align: center;
+        }
+
+        .approach-number {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            border: 2px solid var(--accent-teal);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+            font-size: 1.5rem;
+            font-weight: 300;
+            color: var(--accent-teal);
+        }
+
+        .approach-item h3 {
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+            font-weight: 400;
+        }
+
+        .approach-item p {
+            color: var(--text-secondary);
+            font-weight: 300;
+            line-height: 1.6;
+        }
+
+        /* Tech Stack */
+        .tech-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-top: 4rem;
+        }
+
+        .tech-category {
+            background: rgba(45, 212, 191, 0.05);
+            border: 1px solid rgba(45, 212, 191, 0.15);
+            border-radius: 8px;
+            padding: 2rem 1.5rem;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .tech-category:hover {
+            background: rgba(45, 212, 191, 0.1);
+            border-color: rgba(45, 212, 191, 0.3);
+        }
+
+        .tech-category h4 {
+            font-size: 1.1rem;
+            margin-bottom: 1rem;
+            color: var(--accent-teal);
+            font-weight: 500;
+        }
+
+        .tech-list {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            line-height: 1.8;
+            font-weight: 300;
+        }
+
+        /* Results Section */
+        .results-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+            margin-top: 4rem;
+        }
+
+        .result-stat {
+            text-align: center;
+            padding: 2rem;
+        }
+
+        .result-stat .number {
+            font-size: 4rem;
+            font-weight: 300;
+            background: linear-gradient(135deg, var(--accent-teal) 0%, var(--accent-cyan) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 0.5rem;
+            line-height: 1;
+        }
+
+        .result-stat .label {
+            color: var(--text-secondary);
+            font-size: 1.1rem;
+            font-weight: 300;
+        }
+
+        /* Use Cases */
+        .use-cases-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 4rem;
+        }
+
+        .use-case {
+            background: linear-gradient(135deg, rgba(45, 212, 191, 0.05) 0%, rgba(6, 182, 212, 0.05) 100%);
+            border-left: 3px solid var(--accent-teal);
+            padding: 2rem;
+            border-radius: 0 8px 8px 0;
+            transition: all 0.3s ease;
+        }
+
+        .use-case:hover {
+            background: linear-gradient(135deg, rgba(45, 212, 191, 0.1) 0%, rgba(6, 182, 212, 0.1) 100%);
+            transform: translateX(10px);
+        }
+
+        .use-case h3 {
+            font-size: 1.3rem;
+            margin-bottom: 0.8rem;
+            font-weight: 400;
+            color: var(--text-primary);
+        }
+
+        .use-case p {
+            color: var(--text-secondary);
+            font-weight: 300;
+            line-height: 1.6;
+        }
+
+        /* CTA Section */
+        .cta-section {
+            text-align: center;
+            padding: 8rem 2rem;
+            background: linear-gradient(135deg, rgba(45, 212, 191, 0.1) 0%, rgba(6, 182, 212, 0.1) 100%);
+        }
+
+        .cta-section h2 {
+            font-size: 3rem;
+            margin-bottom: 2rem;
+            font-weight: 300;
+            letter-spacing: -0.02em;
+        }
+
+        .cta-section p {
+            font-size: 1.3rem;
+            color: var(--text-secondary);
+            margin-bottom: 3rem;
+            font-weight: 300;
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 1.2rem 3rem;
+            background: transparent;
+            border: 2px solid var(--accent-teal);
+            color: var(--accent-teal);
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 500;
+            font-size: 1.1rem;
+            transition: all 0.4s ease;
+            letter-spacing: 0.05em;
+        }
+
+        .cta-button:hover {
+            background: var(--accent-teal);
+            color: var(--dark-bg);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(45, 212, 191, 0.3);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--darker-bg);
+            padding: 4rem 2rem 2rem;
+            text-align: center;
+            border-top: 1px solid rgba(45, 212, 191, 0.1);
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 3rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .footer-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            transition: color 0.3s ease;
+            font-weight: 300;
+        }
+
+        .footer-links a:hover {
+            color: var(--accent-teal);
+        }
+
+        .footer-bottom {
+            padding-top: 2rem;
+            border-top: 1px solid rgba(45, 212, 191, 0.1);
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            font-weight: 300;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h2 {
+                font-size: 2.5rem;
+            }
+
+            .hero p {
+                font-size: 1.1rem;
+            }
+
+            section {
+                padding: 5rem 1.5rem;
+            }
+
+            .section-header h2 {
+                font-size: 2rem;
+            }
+
+            .intro-content p.highlight {
+                font-size: 1.2rem;
+            }
+
+            .cta-section h2 {
+                font-size: 2rem;
+            }
+
+            .result-stat .number {
+                font-size: 3rem;
+            }
+        }
+
+        /* Smooth Scroll */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* Fade in on scroll */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+    <!-- Hero Section -->
+    <section class="hero">
+        <img src="/mnt/user-data/uploads/edcomp.jpg" alt="Edison Compute" class="hero-image">
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <h1>Edison Compute</h1>
+            <h2>Intelligent Software for the AI Era</h2>
+            <p>We build production-grade AI solutions that transform how businesses operate, decide, and grow.</p>
+        </div>
+        <div class="scroll-indicator"></div>
+    </section>
+
+    <!-- Intro Section -->
+    <section>
+        <div class="container">
+            <div class="intro-content fade-in">
+                <div class="section-label">Who We Are</div>
+                <p>Edison Compute is a software development firm specializing in artificial intelligence and intelligent automation. We work with forward-thinking organizations to design, build, and deploy AI systems that solve real business problems.</p>
+                <p class="highlight">We don't chase trends. We build solutions that work.</p>
+                <p>Our team combines deep technical expertise in machine learning, software engineering, and systems architecture with a pragmatic understanding of business operations. The result is AI that delivers measurable value, not just impressive demos.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="alt-bg">
+        <div class="container">
+            <div class="section-header fade-in">
+                <div class="section-label">What We Do</div>
+                <h2>Core Capabilities</h2>
+                <p>From concept to deployment, we handle the complete lifecycle of AI software development.</p>
+            </div>
+            <div class="services-grid">
+                <div class="service-card fade-in">
+                    <h3>Custom AI Development</h3>
+                    <p>Bespoke machine learning models and AI systems designed for your specific use case, data, and constraints. No off-the-shelf solutions that almost fit.</p>
+                </div>
+                <div class="service-card fade-in">
+                    <h3>Intelligent Automation</h3>
+                    <p>End-to-end automation of complex workflows using AI to handle decisions, adaptations, and edge cases that traditional automation can't address.</p>
+                </div>
+                <div class="service-card fade-in">
+                    <h3>NLP & Language AI</h3>
+                    <p>Natural language processing systems for document analysis, content generation, conversational interfaces, and semantic search applications.</p>
+                </div>
+                <div class="service-card fade-in">
+                    <h3>Computer Vision</h3>
+                    <p>Visual intelligence systems for quality control, object detection, image analysis, and automated inspection workflows.</p>
+                </div>
+                <div class="service-card fade-in">
+                    <h3>Data Engineering</h3>
+                    <p>Robust data pipelines, ETL processes, and infrastructure to ensure your AI systems have the clean, accessible data they need.</p>
+                </div>
+                <div class="service-card fade-in">
+                    <h3>AI Strategy & Architecture</h3>
+                    <p>Technical guidance on AI adoption, system design, build vs. buy decisions, and integration with existing infrastructure.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Approach Section -->
+    <section>
+        <div class="container">
+            <div class="section-header fade-in">
+                <div class="section-label">How We Work</div>
+                <h2>Our Development Approach</h2>
+                <p>A systematic methodology focused on shipping working software, not endless research.</p>
+            </div>
+            <div class="approach-grid">
+                <div class="approach-item fade-in">
+                    <div class="approach-number">1</div>
+                    <h3>Discovery</h3>
+                    <p>Deep technical assessment of your problem, data, constraints, and success criteria. No assumptions.</p>
+                </div>
+                <div class="approach-item fade-in">
+                    <div class="approach-number">2</div>
+                    <h3>Prototype</h3>
+                    <p>Rapid proof-of-concept development to validate approach and demonstrate feasibility with real data.</p>
+                </div>
+                <div class="approach-item fade-in">
+                    <div class="approach-number">3</div>
+                    <h3>Build</h3>
+                    <p>Production-grade development with proper engineering practices, testing, and documentation.</p>
+                </div>
+                <div class="approach-item fade-in">
+                    <div class="approach-number">4</div>
+                    <h3>Deploy</h3>
+                    <p>Careful rollout with monitoring, validation, and iterative improvement based on real-world performance.</p>
+                </div>
+                <div class="approach-item fade-in">
+                    <div class="approach-number">5</div>
+                    <h3>Evolve</h3>
+                    <p>Ongoing refinement, retraining, and enhancement as your data grows and requirements change.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tech Stack -->
+    <section class="alt-bg">
+        <div class="container">
+            <div class="section-header fade-in">
+                <div class="section-label">Technology</div>
+                <h2>Our Technical Stack</h2>
+                <p>We work with modern, proven technologies that get results.</p>
+            </div>
+            <div class="tech-grid">
+                <div class="tech-category fade-in">
+                    <h4>Machine Learning</h4>
+                    <div class="tech-list">
+                        PyTorch<br>
+                        TensorFlow<br>
+                        Scikit-learn<br>
+                        XGBoost<br>
+                        Hugging Face
+                    </div>
+                </div>
+                <div class="tech-category fade-in">
+                    <h4>LLM & NLP</h4>
+                    <div class="tech-list">
+                        OpenAI<br>
+                        Anthropic Claude<br>
+                        LangChain<br>
+                        Vector DBs<br>
+                        RAG Systems
+                    </div>
+                </div>
+                <div class="tech-category fade-in">
+                    <h4>Backend</h4>
+                    <div class="tech-list">
+                        Python<br>
+                        FastAPI<br>
+                        Node.js<br>
+                        PostgreSQL<br>
+                        Redis
+                    </div>
+                </div>
+                <div class="tech-category fade-in">
+                    <h4>Infrastructure</h4>
+                    <div class="tech-list">
+                        AWS<br>
+                        GCP<br>
+                        Docker<br>
+                        Kubernetes<br>
+                        Terraform
+                    </div>
+                </div>
+                <div class="tech-category fade-in">
+                    <h4>Data Engineering</h4>
+                    <div class="tech-list">
+                        Apache Airflow<br>
+                        dbt<br>
+                        Spark<br>
+                        Snowflake<br>
+                        BigQuery
+                    </div>
+                </div>
+                <div class="tech-category fade-in">
+                    <h4>MLOps</h4>
+                    <div class="tech-list">
+                        MLflow<br>
+                        Weights & Biases<br>
+                        Prometheus<br>
+                        Grafana<br>
+                        GitHub Actions
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Results Section -->
+    <section>
+        <div class="container">
+            <div class="section-header fade-in">
+                <div class="section-label">Impact</div>
+                <h2>Measurable Outcomes</h2>
+                <p>The numbers that matter to our clients.</p>
+            </div>
+            <div class="results-grid">
+                <div class="result-stat fade-in">
+                    <div class="number">85%</div>
+                    <div class="label">Average cost reduction in automated processes</div>
+                </div>
+                <div class="result-stat fade-in">
+                    <div class="number">10x</div>
+                    <div class="label">Faster processing for document workflows</div>
+                </div>
+                <div class="result-stat fade-in">
+                    <div class="number">95%</div>
+                    <div class="label">Accuracy in production ML models</div>
+                </div>
+                <div class="result-stat fade-in">
+                    <div class="number">6mo</div>
+                    <div class="label">Average time to positive ROI</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Use Cases Section -->
+    <section class="alt-bg">
+        <div class="container">
+            <div class="section-header fade-in">
+                <div class="section-label">Applications</div>
+                <h2>Where AI Makes an Impact</h2>
+                <p>Real-world problems we solve across industries.</p>
+            </div>
+            <div class="use-cases-grid">
+                <div class="use-case fade-in">
+                    <h3>Document Intelligence</h3>
+                    <p>Automated extraction, classification, and analysis of contracts, invoices, forms, and unstructured documents.</p>
+                </div>
+                <div class="use-case fade-in">
+                    <h3>Predictive Analytics</h3>
+                    <p>Machine learning models for demand forecasting, churn prediction, risk assessment, and trend analysis.</p>
+                </div>
+                <div class="use-case fade-in">
+                    <h3>Process Automation</h3>
+                    <p>Intelligent workflows that handle complex decision-making, exceptions, and adaptive routing without human intervention.</p>
+                </div>
+                <div class="use-case fade-in">
+                    <h3>Customer Intelligence</h3>
+                    <p>NLP-powered analysis of customer feedback, sentiment, and behavior to drive product and service improvements.</p>
+                </div>
+                <div class="use-case fade-in">
+                    <h3>Quality Assurance</h3>
+                    <p>Computer vision systems for automated inspection, defect detection, and quality control in manufacturing.</p>
+                </div>
+                <div class="use-case fade-in">
+                    <h3>Knowledge Systems</h3>
+                    <p>Semantic search, question answering, and knowledge graph solutions that make organizational information accessible.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <div class="container">
+            <h2>Let's Build Something Intelligent</h2>
+            <p>Ready to explore how AI can solve your toughest software challenges?</p>
+            <a href="mailto:hello@edisoncompute.com" class="cta-button">Start a Conversation</a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-links">
+                <a href="mailto:hello@edisoncompute.com">hello@edisoncompute.com</a>
+                <a href="#">LinkedIn</a>
+                <a href="#">GitHub</a>
+                <a href="#">Privacy Policy</a>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Edison Compute. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Fade in elements on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
